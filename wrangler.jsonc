@@ -1,0 +1,14 @@
+// Cloudflare: Mijn Klas als statische site (Workers Static Assets).
+// Publiceren vanaf je computer: `npm run cloudflare:workers`.
+// Liever Cloudflare Pages? Gebruik `npm run cloudflare:pages` of sleep
+// de map `dist` in het dashboard (zie README, "Cloudflare").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mijn-klas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Elke onbekende route (bv. /klas, /leerlingen/123) toont de app zelf.
+    "not_found_handling": "single-page-application"
+  }
+}

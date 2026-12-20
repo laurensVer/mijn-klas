@@ -1,0 +1,14 @@
+# Netlify: beveiligingsheaders staan in public/_headers (gedeeld met Cloudflare).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA: alle routes naar de app. Staat hier en niet in public/_redirects, want Cloudflare
+# doet dit zelf en ziet zo'n regel als een oneindige lus.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
