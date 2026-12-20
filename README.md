@@ -220,6 +220,17 @@ Gebruik je Supabase, zet dan het Cloudflare-adres in Supabase bij **Site URL** e
 > Koppel je later een eigen domein? Laat in Cloudflare dan **Rocket Loader**, **Email Address Obfuscation** en het automatisch invoegen van
 > **Web Analytics** uit: die voegen scripts toe die de strenge beveiligingsinstellingen van de app blokkeren.
 
+### GitHub Pages
+De workflow `.github/workflows/github-pages.yml` bouwt en publiceert de app bij elke wijziging op `main`
+op `https://<gebruiker>.github.io/<repository>/` (bv. `https://laurensver.github.io/mijn-klas/`).
+1. Eenmalig: open de repository op GitHub → **Settings** → **Pages** → bij **Source** kies **GitHub Actions**.
+   Op een gratis GitHub-account moet de repository daarvoor openbaar zijn (Pages voor privé-repositories vraagt GitHub Pro).
+2. Start de workflow opnieuw via **Actions** → **GitHub Pages** → **Run workflow**, of stuur een nieuwe wijziging naar `main`.
+
+De app draait op GitHub Pages in lokale modus (geen aanmelding, gegevens blijven in de browser van het toestel).
+GitHub Pages ondersteunt geen eigen beveiligingsheaders: `public/_headers` wordt er genegeerd. Voor dagelijks gebruik
+met leerlinggegevens blijft Cloudflare de aanbevolen hosting. Het basispad komt uit de variabele `BASE_PATH` bij het bouwen.
+
 ### Netlify
 Zelfde werkwijze als Vercel: build-commando `npm run build`, publicatiemap `dist`, dezelfde twee omgevingsvariabelen.
 

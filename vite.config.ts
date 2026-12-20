@@ -7,8 +7,10 @@ import { SECURITY_HEADERS } from './security-headers.mjs'
 export default defineConfig(({ mode }) => {
   // `npm run build:demo`: losse demoversie met fictieve gegevens, zonder cloud en zonder service worker.
   const demo = mode === 'demo'
+  // Online onder een submap (bv. GitHub Pages: /mijn-klas/)? Zet dan BASE_PATH bij het bouwen.
+  const base = demo ? './' : normalizeBase(process.env.BASE_PATH)
   return {
-  base: demo ? './' : '/',
+  base,
   define: demo
     ? {
         'import.meta.env.VITE_DEMO': JSON.stringify('true'),
@@ -28,8 +30,8 @@ export default defineConfig(({ mode }) => {
         description: 'Digitaal gedrags- en leerlingvolgsysteem voor de leerkracht.',
         lang: 'nl',
         dir: 'ltr',
-        start_url: '/',
-        scope: '/',
+        start_url: demo ? '/' : base,
+        scope: demo ? '/' : base,
         display: 'standalone',
         orientation: 'any',
         background_color: '#f5f6fb',
@@ -44,7 +46,7 @@ export default defineConfig(({ mode }) => {
       workbox: {
         // De volledige app (ook rapporten en instellingen) werkt offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        navigateFallback: '/index.html',
+        navigateFallback: demo ? '/index.html' : `${base}index.html`,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         // Gegevens van Supabase worden nooit door de service worker gecachet:
@@ -78,3 +80,9 @@ export default defineConfig(({ mode }) => {
   },
 }
 })
+
+/** Maakt van '', 'mijn-klas' of '/mijn-klas' een geldig Vite-basispad zoals '/mijn-klas/'. */
+function normalizeBase(value: string | undefined): string {
+  const trimmed = (value ?? '').trim().replace(/^\/+|\/+$/g, '')
+  return trimmed ? `/${trimmed}/` : '/'
+}

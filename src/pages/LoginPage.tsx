@@ -43,7 +43,7 @@ export function LoginPage() {
         else if (!data.session) setInfo('Account aangemaakt. Bevestig je e-mailadres via de link in je mailbox en meld je daarna aan.')
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-          redirectTo: `${window.location.origin}/?wachtwoord=nieuw`,
+          redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}?wachtwoord=nieuw`,
         })
         if (error) setError(translateAuthError(error.message))
         else setInfo('Als dit e-mailadres gekend is, ontvang je zo een e-mail om een nieuw wachtwoord in te stellen.')

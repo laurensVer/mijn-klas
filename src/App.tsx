@@ -33,7 +33,7 @@ export default function App() {
             <DemoNotice />
           </MemoryRouter>
         ) : (
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
             <Gate />
           </BrowserRouter>
         )}
